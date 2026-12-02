@@ -98,9 +98,7 @@ test.describe('Filmes do catálogo', ()=>{
         const filme = filmes[0];
         await paginaCatalogo.buscarTitulo(filme.title);
 
-        const cartaoFilme = paginaCatalogo.cartoes.filter({
-            has: page.getByRole('heading', { name: filme.title, exact: true })
-        }).first();
+        const cartaoFilme = paginaCatalogo.cartoes.filter({has: page.getByRole('heading', { name: filme.title, exact: true })}).first();
         await expect(cartaoFilme.getByRole('heading', { name: filme.title, exact: true })).toBeVisible();
         await expect(cartaoFilme).toContainText('Filme');
         await expect(cartaoFilme).toContainText(filme.genre);
